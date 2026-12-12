@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order #{{ order.id }} — CoolBreeze AC</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background: #f0f4f8;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar {
+      background: #1a1a2e;
+      padding: 14px 24px;
+    }
+
+    .navbar-brand {
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .navbar-text {
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+    }
+
+    .logout-btn {
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-left: 16px;
+      padding: 0;
+    }
+
+    .logout-btn:hover {
+      color: #fff;
+    }
+
+    .back-link {
+      font-size: 13px;
+      color: #6c757d;
+      text-decoration: none;
+      display: inline-block;
+      margin: 24px 0 16px;
+    }
+
+    .back-link:hover {
+      color: #1a1a2e;
+    }
+
+    .detail-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 16px;
+    }
+
+    .detail-card h6 {
+      font-weight: 700;
+      color: #1a1a2e;
+      margin: 0 0 20px;
+      font-size: 15px;
+    }
+
+    .detail-row {
+      display: flex;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f3f5;
+      font-size: 13px;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      color: #6c757d;
+      width: 160px;
+      flex-shrink: 0;
+    }
+
+    .detail-value {
+      color: #1a1a2e;
+      font-weight: 500;
+    }
+
+    .badge-pending {
+      background: #cfe2ff;
+      color: #084298;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .badge-dispatched {
+      background: #fff3cd;
+      color: #856404;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .badge-delivered {
+      background: #d1e7dd;
+      color: #0a3622;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .badge-cancelled {
+      background: #f8d7da;
+      color: #58151c;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .refund-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f3f5;
+      font-size: 13px;
+    }
+
+    .refund-item:last-child {
+      border-bottom: none;
+    }
+
+    .refund-reason {
+      color: #495057;
+    }
+
+    .badge-approved {
+      background: #d1e7dd;
+      color: #0a3622;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .badge-denied {
+      background: #f8d7da;
+      color: #58151c;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .help-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .help-card h6 {
+      font-weight: 700;
+      color: #1a1a2e;
+      margin: 16px 0 8px;
+    }
+
+    .help-card p {
+      font-size: 13px;
+      color: #6c757d;
+      margin: 0 0 20px;
+    }
+
+    .btn-help {
+      background: #1a1a2e;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .btn-help:hover {
+      background: #2d2d4e;
+      color: #fff;
+    }
+
+    .support-chat {
+      display: flex;
+      flex-direction: column;
+      height: 420px;
+      height: min(420px, 70dvh);
+      min-height: 240px;
+      overflow: hidden;
+      border: 1px solid #dbe4f0;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(26, 26, 46, 0.09);
+    }
+
+    .support-chat[hidden] {
+      display: none;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #1a1a2e;
+      color: #fff;
+    }
+
+    .chat-avatar {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    .chat-header h2 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .chat-close {
+      margin-left: auto;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: inherit;
+      font-size: 24px;
+      line-height: 1;
+      width: 36px;
+      height: 36px;
+    }
+
+    .chat-close:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .chat-messages {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 16px;
+      background: #f4f7fc;
+    }
+
+    .chat-message {
+      max-width: 88%;
+      padding: 9px 12px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .agent-message {
+      align-self: flex-start;
+      border: 1px solid #dbe4f0;
+      border-radius: 14px 14px 14px 4px;
+      background: #fff;
+      color: #1a1a2e;
+    }
+
+    .customer-message {
+      align-self: flex-end;
+      border-radius: 14px 14px 4px 14px;
+      background: #2448a5;
+      color: #fff;
+    }
+
+    .chat-composer {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid #dbe4f0;
+    }
+
+    .chat-composer input {
+      min-width: 0;
+      border-radius: 8px;
+    }
+
+    .chat-composer button {
+      border-radius: 8px;
+      background: #2448a5;
+      color: #fff;
+    }
+
+    .chat-composer button:hover {
+      background: #1e3a8a;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar d-flex align-items-center justify-content-between">
+  <span class="navbar-brand">❄️ CoolBreeze AC</span>
+  <div class="d-flex align-items-center">
+    <span class="navbar-text">Hi, {{ request.user.first_name }}</span>
+    <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+      {% csrf_token %}
+      <button type="submit" class="logout-btn">Logout</button>
+    </form>
+  </div>
+</nav>
+
+<div class="container">
+
+  <a href="{% url 'order_list' %}" class="back-link">← Back to Orders</a>
+
+  <div class="row g-3">
+
+    <div class="col-md-8">
+      <div class="detail-card">
+        <h6>Order #{{ order.id }} — {{ order.product_name }}</h6>
+
+        <div class="detail-row">
+          <span class="detail-label">Status</span>
+          <span class="detail-value">
+            <span class="badge-{{ order.status }}">
+              {{ order.get_status_display }}
+            </span>
+          </span>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Amount</span>
+          <span class="detail-value">${{ order.amount }}</span>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Ordered on</span>
+          <span class="detail-value">{{ order.created_at|date:"d M Y, h:i A" }}</span>
+        </div>
+
+        {% if order.carrier %}
+        <div class="detail-row">
+          <span class="detail-label">Carrier</span>
+          <span class="detail-value">{{ order.carrier }}</span>
+        </div>
+        {% endif %}
+
+        {% if order.tracking_number %}
+        <div class="detail-row">
+          <span class="detail-label">Tracking Number</span>
+          <span class="detail-value">{{ order.tracking_number }}</span>
+        </div>
+        {% endif %}
+
+        {% if order.delivery %}
+        <div class="detail-row">
+          <span class="detail-label">Delivery Address</span>
+          <span class="detail-value">{{ order.delivery }}</span>
+        </div>
+        {% endif %}
+
+      </div>
+
+      {% if refunds %}
+      <div class="detail-card">
+        <h6>Refund History</h6>
+        {% for refund in refunds %}
+        <div class="refund-item">
+          <span class="refund-reason">{{ refund.reason }}</span>
+          <span class="badge-{{ refund.status }}">
+            {{ refund.get_status_display }}
+          </span>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+    </div>
+
+    <div class="col-md-4">
+      <div id="help-card" class="help-card">
+        <div style="font-size:32px;">💬</div>
+        <h6>Need help with this order?</h6>
+        <p>Chat with Lance about delivery, tracking, or refunds.</p>
+        <button type="button" id="open-chat" class="btn-help" aria-controls="chat-box" aria-expanded="false">Get Help</button>
+      </div>
+
+      <section id="chat-box" class="support-chat" aria-labelledby="chat-title" hidden>
+        <header class="chat-header">
+          <span  style="width: 8px; height: 8px; border-radius: 50%; background-color: green;"></span>
+          <span class="chat-avatar" aria-hidden="true">L</span>
+          <h2 id="chat-title">Lance · Order Support</h2>
+          <button type="button" id="close-chat" class="chat-close" aria-label="Close chat">×</button>
+        </header>
+
+        <div id="chat-messages" class="chat-messages" role="log" aria-label="Conversation">
+          <div class="chat-message agent-message">
+            <span class="visually-hidden">Lance: </span>
+            Hi{% if request.user.first_name %} {{ request.user.first_name }}{% endif %}, I’m Lance. How can I help with your order?
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-composer">
+          <label for="chat-input" class="visually-hidden">Message</label>
+          <input type="text" id="chat-input" class="form-control" placeholder="Type a message…" required>
+          <button type="submit" class="btn">Send</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+
+{{ order.get_status_display|json_script:"chat-order-status" }}
+{{ order.tracking_number|default_if_none:""|json_script:"chat-tracking-number" }}
+<script>
+  const helpCard = document.getElementById('help-card');
+  const openChat = document.getElementById('open-chat');
+  const chatBox = document.getElementById('chat-box');
+  const messages = document.getElementById('chat-messages');
+  const input = document.getElementById('chat-input');
+  const orderStatus = JSON.parse(document.getElementById('chat-order-status').textContent);
+  const trackingNumber = JSON.parse(document.getElementById('chat-tracking-number').textContent);
+
+  function scrollToLatestMessage() {
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function appendMessage(message, sender) {
+    const bubble = document.createElement('div');
+    bubble.classList.add('chat-message', sender === 'You' ? 'customer-message' : 'agent-message');
+
+    const label = document.createElement('span');
+    label.className = 'visually-hidden';
+    label.textContent = sender + ': ';
+    bubble.append(label, message);
+    messages.append(bubble);
+    scrollToLatestMessage();
+  }
+
+  function getOrderReply(message) {
+    if (/\b(refunds?|returns?)\b/i.test(message)) {
+      {% if refunds %}
+      return 'You can see the status of your refund requests in the Refund History section on this page.';
+      {% else %}
+      return 'There are no refund requests listed for this order.';
+      {% endif %}
+    }
+
+    if (/\b(tracking|track|shipping|delivery|deliver|shipped|arrive)\b/i.test(message)) {
+      return trackingNumber
+        ? 'Your tracking number is ' + trackingNumber + '. The order status is ' + orderStatus + '.'
+        : 'The order status is ' + orderStatus + '. A tracking number is unavailable.';
+    }
+
+    if (/\bstatus\b/i.test(message)) {
+      return 'The order status is ' + orderStatus + '.';
+    }
+
+    return 'I can help you check this order’s status, tracking number, or refund history. Which would you like to check?';
+  }
+
+  openChat.addEventListener('click', () => {
+    helpCard.hidden = true;
+    chatBox.hidden = false;
+    openChat.setAttribute('aria-expanded', 'true');
+    input.focus();
+    scrollToLatestMessage();
+  });
+
+  document.getElementById('close-chat').addEventListener('click', () => {
+    chatBox.hidden = true;
+    helpCard.hidden = false;
+    openChat.setAttribute('aria-expanded', 'false');
+    openChat.focus();
+  });
+
+  document.getElementById('chat-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const message = input.value.trim();
+    if (!message) return;
+
+    appendMessage(message, 'You');
+    input.value = '';
+    appendMessage(getOrderReply(message), 'Lance');
+    input.focus();
+  });
+</script>
+</body>
+</html>
