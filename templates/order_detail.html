@@ -399,7 +399,7 @@
       <div id="help-card" class="help-card">
         <div style="font-size:32px;">💬</div>
         <h6>Need help with this order?</h6>
-        <p>Chat with Lance about delivery, tracking, or refunds.</p>
+        <p>Chat with Laura about delivery, tracking, or refunds.</p>
         <button type="button" id="open-chat" class="btn-help" aria-controls="chat-box" aria-expanded="false">Get Help</button>
       </div>
 
@@ -407,14 +407,14 @@
         <header class="chat-header">
           <span  style="width: 8px; height: 8px; border-radius: 50%; background-color: green;"></span>
           <span class="chat-avatar" aria-hidden="true">L</span>
-          <h2 id="chat-title">Lance · Order Support</h2>
+          <h2 id="chat-title">Laura · Order Support</h2>
           <button type="button" id="close-chat" class="chat-close" aria-label="Close chat">×</button>
         </header>
 
         <div id="chat-messages" class="chat-messages" role="log" aria-label="Conversation">
           <div class="chat-message agent-message">
-            <span class="visually-hidden">Lance: </span>
-            Hi{% if request.user.first_name %} {{ request.user.first_name }}{% endif %}, I’m Lance. How can I help with your order?
+            <span class="visually-hidden">Laura: </span>
+            Hi{% if request.user.first_name %} {{ request.user.first_name }}{% endif %}, I’m Laura. How can I help with your order?
           </div>
         </div>
 
@@ -499,7 +499,7 @@
 
     appendMessage(message, 'You');
     input.value = '';
-    appendMessage(getOrderReply(message), 'Lance');
+    appendMessage(getOrderReply(message), 'Laura');
     input.focus();
   });
 </script>
