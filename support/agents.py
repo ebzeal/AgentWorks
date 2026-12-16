@@ -3,7 +3,7 @@ from .gemini_client import Anthropic
 from django.conf import settings
 from .tools import get_order_details, get_refund_history, check_delivery_status, get_customer_risk_profile, search_knowledge_base
 from .models import Conversation, Message, AgentLog
-from .event_queue import DONE, publish
+# from .event_queue import DONE, publish
 
 
 client = Anthropic(api_key=settings.GEMINI_API_KEY)
